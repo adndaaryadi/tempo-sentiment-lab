@@ -1,0 +1,15 @@
+[project]
+name = "tempo-sentiment-lab"
+version = "0.1.0"
+description = "Rekonstruksi pipeline analisis sentimen Instagram dari artefak skripsi Adinda Salsa."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "adndaaryadi", email = "adindasalsaaryadi@gmail.com" }
+]
+license = { text = "MIT" }
+keywords = ["sentiment-analysis", "instagram", "naive-bayes", "tempo", "python"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
