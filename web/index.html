@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tempo Sentiment Lab | Rekonstruksi Pipeline Sentimen Instagram</title>
+    <meta
+      name="description"
+      content="Dokumentasi visual untuk rekonstruksi pipeline analisis sentimen Instagram Tempo berbasis artefak skripsi dan notebook SA IG 2."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./assets/report.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html">
+          <strong>Tempo Sentiment Lab</strong>
+          <span>Ekstraksi ML dari artefak skripsi tanpa mengunggah skripsi</span>
+        </a>
+        <nav class="nav" aria-label="Navigasi utama">
+          <a aria-current="page" href="./index.html">Beranda</a>
+          <a href="./methodology.html">Metodologi</a>
+          <a href="./results.html">Hasil</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">ML extraction from thesis artifacts</span>
+            <h1>Pipeline sentimen yang dirapihin dari notebook mentah.</h1>
+            <p>
+              Repo ini membedakan tiga hal yang tadinya tercampur di notebook:
+              bukti riset, preprocessing komentar Instagram, dan mesin klasifikasi.
+              Fokus utamanya bukan memoles klaim, tapi bikin prosesnya bisa
+              diulang, dites, dan diaudit ulang tanpa membawa file skripsi ke repo.
+            </p>
+            <div class="cta-row">
+              <a class="button primary" href="./results.html">Lihat hasil model</a>
+              <a class="button secondary" href="./methodology.html">Lihat cara rekonstruksi</a>
+            </div>
+          </div>
+          <aside class="hero-panel reveal">
+            <h2>Temuan inti dari analisa awal</h2>
+            <ul>
+              <li>Notebook asli berisi langkah campuran: upload manual, simulasi acak, dan potongan kode yang belum konsisten.</li>
+              <li>Dataset lokal yang tersedia adalah ekspor komentar satu kasus unggahan Instagram terkait Tempo.</li>
+              <li>Repo ini mengubahnya jadi pipeline Python yang reproducible, lengkap dengan CLI, unit test, dan site visual.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="metrics">
+          <article class="metric-card reveal">
+            <span>Total komentar terproses</span>
+            <strong id="record-count">0</strong>
+          </article>
+          <article class="metric-card reveal">
+            <span>Data latih</span>
+            <strong id="train-count">0</strong>
+          </article>
+          <article class="metric-card reveal">
+            <span>Data uji</span>
+            <strong id="test-count">0</strong>
+          </article>
+          <article class="metric-card reveal">
+            <span>Akurasi holdout</span>
+            <strong id="accuracy-score">0%</strong>
+          </article>
+        </section>
+
+        <section class="section">
+          <div class="section-header reveal">
+            <h2>Kenapa repo ini dibangun ulang</h2>
+            <p>
+              Halaman ini sengaja menempatkan konteks penelitian di depan. Skripsinya
+              membahas represifitas siber terhadap kebebasan pers dan memakai analisis
+              sentimen sebagai salah satu lensa baca. Masalahnya, artefak yang
+              tersisa di folder kerja belum cukup rapi untuk dipakai sebagai repo
+              publik yang bisa diverifikasi orang lain.
+            </p>
+          </div>
+          <div class="content-grid">
+            <article class="content-card reveal">
+              <h3>Kesenjangan yang ditemukan</h3>
+              <ul>
+                <li>Notebook masih mengandalkan upload manual ala Colab.</li>
+                <li>Ada cell yang mengisi sentimen secara random untuk demonstrasi.</li>
+                <li>Korpus berlabel final tidak ikut tersimpan di folder lokal.</li>
+                <li>Belum ada pemisahan antara data mentah, kode, dan presentasi hasil.</li>
+              </ul>
+            </article>
+            <article class="content-card reveal">
+              <h3>Yang dibenerin di repo ini</h3>
+              <ul>
+                <li>CSV dibaca langsung dari folder `data/raw` tanpa langkah manual.</li>
+                <li>Preprocessing, bootstrap label, dan model Naive Bayes dipisah per modul.</li>
+                <li>CLI dan unit test dipakai buat memastikan alur bisa dijalankan lagi kapan saja.</li>
+                <li>Site visual dipakai untuk nerjemahin hasil proses ke dokumentasi yang enak dibaca.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header reveal">
+            <h2>Pembacaan terhadap bukti yang tersedia</h2>
+            <p>
+              Dari PDF skripsi, bagian analisis sentimen melaporkan pemakaian
+              Multinomial Naive Bayes dan menekankan keterbatasan model klasik
+              ketika membaca sarkasme dan kritik implisit. Itu cocok dengan
+              temuan folder lokal: artefak tersedia cukup untuk ekstraksi ide
+              model, tetapi belum cukup lengkap untuk replikasi identik.
+            </p>
+          </div>
+          <div class="content-grid">
+            <article class="content-card reveal">
+              <h3>Apa yang tetap dijaga</h3>
+              <p>
+                Repo ini tetap menjaga struktur masalahnya: komentar Instagram
+                dibersihkan, dikelompokkan ke tiga polaritas sentimen, lalu
+                dipakai untuk membangun baseline yang bisa dibaca publik.
+              </p>
+            </article>
+            <article class="callout reveal">
+              <h3>Catatan penting</h3>
+              <p>
+                Ini bukan klaim bahwa repo sudah menyalin persis eksperimen
+                skripsi. Ini adalah rekonstruksi yang jujur: yang bisa
+                diverifikasi dibangun ulang, yang tidak tersedia dicatat sebagai
+                gap metodologis.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        Dibangun untuk memisahkan riset, pipeline data, dan presentasi hasil ke struktur repo yang lebih waras.
+      </footer>
+    </div>
+  </body>
+</html>

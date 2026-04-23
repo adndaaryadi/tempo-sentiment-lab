@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Metodologi | Tempo Sentiment Lab</title>
+    <meta
+      name="description"
+      content="Penjelasan metodologi rekonstruksi pipeline sentimen dari notebook SA IG 2 ke repo Python yang reproducible."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./assets/report.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html">
+          <strong>Tempo Sentiment Lab</strong>
+          <span>Metodologi rekonstruksi pipeline</span>
+        </a>
+        <nav class="nav" aria-label="Navigasi utama">
+          <a href="./index.html">Beranda</a>
+          <a aria-current="page" href="./methodology.html">Metodologi</a>
+          <a href="./results.html">Hasil</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Reconstruction notes</span>
+            <h1>Metodologinya dibuat transparan, bukan dibikin keliatan sakti.</h1>
+            <p>
+              Bagian ini memetakan bagaimana artefak lokal diubah menjadi pipeline
+              modular. Semua keputusan penting ditulis eksplisit supaya orang lain
+              bisa menilai mana yang bersifat bukti, mana yang bersifat asumsi
+              teknis, dan mana yang masih butuh data tambahan.
+            </p>
+          </div>
+          <aside class="hero-panel reveal">
+            <h2>Komponen pipeline</h2>
+            <ul>
+              <li>Parser CSV komentar Instagram</li>
+              <li>Cleaner teks berbasis regex dan Unicode normalization</li>
+              <li>Bootstrap label dari leksikon notebook</li>
+              <li>Multinomial Naive Bayes yang ditulis ulang tanpa dependensi eksternal</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="section">
+          <div class="section-header reveal">
+            <h2>Alur kerja yang dipakai di repo</h2>
+            <p>
+              Fokus utamanya adalah menjaga traceability. Dari satu file CSV mentah,
+              repo menghasilkan prediksi model, laporan JSON, dua grafik SVG, dan
+              halaman web statis yang membaca output tersebut tanpa fetch ke layanan
+              pihak ketiga.
+            </p>
+          </div>
+          <div class="content-grid">
+            <article class="content-card reveal">
+              <h3>Langkah 1: ingest dan cleaning</h3>
+              <ol>
+                <li>Kolom `text` dan `sender` dibaca dari ekspor CSV.</li>
+                <li>Noise seperti URL, tag HTML, mention, hashtag, angka, dan simbol dipangkas.</li>
+                <li>Sender yang punya koma berlebih dibersihkan supaya datanya konsisten.</li>
+              </ol>
+            </article>
+            <article class="content-card reveal">
+              <h3>Langkah 2: bootstrap labeling</h3>
+              <ol>
+                <li>Leksikon positif dan negatif diambil dari ide yang muncul di notebook.</li>
+                <li>Frasa dan token dihitung per komentar.</li>
+                <li>Skor seri jatuh ke label `netral` sebagai baseline konservatif.</li>
+              </ol>
+            </article>
+            <article class="content-card reveal">
+              <h3>Langkah 3: training dan evaluasi</h3>
+              <ol>
+                <li>Data dibagi stratified train/test.</li>
+                <li>Model Multinomial Naive Bayes dilatih dari token hasil cleaning.</li>
+                <li>Akurasi, weighted F1, macro F1, dan confusion matrix dihitung dari set uji.</li>
+              </ol>
+            </article>
+            <article class="content-card reveal">
+              <h3>Langkah 4: publishing artifacts</h3>
+              <ol>
+                <li>Prediksi ditulis ke `out/predictions.csv`.</li>
+                <li>Laporan ringkas ditulis ke `out/report.json`.</li>
+                <li>Asset site dihasilkan ke `web/assets` supaya dokumentasi visual ikut sinkron.</li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header reveal">
+            <h2>Keterbatasan yang dicatat secara terbuka</h2>
+            <p>
+              Keterbatasan bukan disapu ke bawah karpet. Justru bagian ini penting
+              buat menjaga repo tetap jujur terhadap sumber aslinya.
+            </p>
+          </div>
+          <div class="content-grid">
+            <article class="content-card reveal">
+              <h3>Gap data</h3>
+              <ul>
+                <li>Korpus berlabel final yang dipakai di skripsi tidak ada di folder lokal.</li>
+                <li>Hanya satu ekspor komentar yang tersedia, jadi tiga kasus di skripsi belum bisa direplikasi penuh.</li>
+                <li>Notebook menyebut file lain seperti `SAIG2tikus.csv`, tetapi file itu tidak ada di repo kerja saat ini.</li>
+              </ul>
+            </article>
+            <article class="content-card reveal">
+              <h3>Gap model</h3>
+              <ul>
+                <li>Label training saat ini berasal dari bootstrap leksikon, bukan anotasi manual akhir.</li>
+                <li>Sarkasme dan kritik implisit masih sulit dibaca model baseline ini.</li>
+                <li>Macro F1 sengaja dipantau karena distribusi kelas sangat timpang.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="chart-frame reveal">
+            <img alt="Grafik distribusi label bootstrap" src="./assets/bootstrap-distribution.svg" />
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        Metodologi dipisah sendiri supaya pembaca repo bisa audit keputusan teknis tanpa harus menebak-nebak isi notebook.
+      </footer>
+    </div>
+  </body>
+</html>

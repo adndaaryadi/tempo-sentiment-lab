@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hasil | Tempo Sentiment Lab</title>
+    <meta
+      name="description"
+      content="Ringkasan hasil model, distribusi prediksi, contoh komentar, dan token dominan dari Tempo Sentiment Lab."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./assets/report.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html">
+          <strong>Tempo Sentiment Lab</strong>
+          <span>Hasil model dan pembacaan cepat</span>
+        </a>
+        <nav class="nav" aria-label="Navigasi utama">
+          <a href="./index.html">Beranda</a>
+          <a href="./methodology.html">Metodologi</a>
+          <a aria-current="page" href="./results.html">Hasil</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Model outcome</span>
+            <h1>Hasilnya dibaca sebagai baseline yang jujur, bukan angka hiasan.</h1>
+            <p>
+              Karena data berlabel final tidak tersedia, hasil model di halaman ini
+              diposisikan sebagai baseline reproducible. Nilai akurasi dan F1 berguna
+              untuk mengukur konsistensi pipeline, bukan untuk mengklaim bahwa semua
+              dinamika diskursus politik sudah selesai dijelaskan oleh model.
+            </p>
+            <div class="cta-row">
+              <a class="button primary" href="./assets/model-distribution.svg">Buka grafik prediksi</a>
+              <a class="button secondary" href="./methodology.html">Balik ke metodologi</a>
+            </div>
+          </div>
+          <aside class="hero-panel reveal">
+            <h2>Angka penting</h2>
+            <ul>
+              <li>Weighted F1 saat ini: <strong id="weighted-f1">0%</strong></li>
+              <li>Distribusi model condong ke kelas netral karena karakter korpus dan bootstrap label.</li>
+              <li>Ini mengafirmasi catatan skripsi bahwa komentar bernada ambigu perlu pembacaan yang lebih kontekstual.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="section">
+          <div class="content-grid">
+            <div class="chart-frame reveal">
+              <img alt="Grafik distribusi prediksi model" src="./assets/model-distribution.svg" />
+            </div>
+            <div class="chart-frame reveal">
+              <img alt="Grafik distribusi label bootstrap" src="./assets/bootstrap-distribution.svg" />
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header reveal">
+            <h2>Contoh komentar per kelas prediksi</h2>
+            <p>
+              Contoh ini penting untuk sanity check. Dengan melihat komentar nyata,
+              pembaca bisa langsung menilai apakah polaritas yang dipilih model cukup
+              masuk akal atau justru terlalu menyederhanakan konteks.
+            </p>
+          </div>
+          <div class="content-grid">
+            <article class="content-card reveal">
+              <h3>Positif</h3>
+              <ul id="examples-positif"></ul>
+            </article>
+            <article class="content-card reveal">
+              <h3>Netral</h3>
+              <ul id="examples-netral"></ul>
+            </article>
+            <article class="content-card reveal">
+              <h3>Negatif</h3>
+              <ul id="examples-negatif"></ul>
+            </article>
+            <article class="callout reveal">
+              <h3>Kenapa kelas netral dominan</h3>
+              <p>
+                Hasil ini sejalan dengan pembacaan di skripsi: komentar yang tampak
+                netral sering berfungsi sebagai kritik implisit, narasi informatif,
+                atau bentuk kehati-hatian komunikasi di ruang digital yang terasa diawasi.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header reveal">
+            <h2>Token dominan per kelas</h2>
+            <p>
+              Tabel ini ngebantu buat lihat kata-kata apa yang paling sering menarik
+              model ke kelas tertentu. Ini bukan interpretasi final, tapi cukup buat
+              mendeteksi bias kosakata dan kebutuhan pengayaan data.
+            </p>
+          </div>
+          <div class="content-grid">
+            <div class="table-frame reveal">
+              <table>
+                <thead>
+                  <tr><th colspan="2">Positif</th></tr>
+                </thead>
+                <tbody id="tokens-positif"></tbody>
+              </table>
+            </div>
+            <div class="table-frame reveal">
+              <table>
+                <thead>
+                  <tr><th colspan="2">Netral</th></tr>
+                </thead>
+                <tbody id="tokens-netral"></tbody>
+              </table>
+            </div>
+            <div class="table-frame reveal">
+              <table>
+                <thead>
+                  <tr><th colspan="2">Negatif</th></tr>
+                </thead>
+                <tbody id="tokens-negatif"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        Hasil model dipakai sebagai baseline kerja yang transparan sambil menunggu corpus berlabel yang lebih kuat.
+      </footer>
+    </div>
+  </body>
+</html>

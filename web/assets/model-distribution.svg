@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420">
+  <rect width="100%" height="100%" fill="#f7f1e5" rx="28"/>
+  <text x="48" y="64" fill="#122033" font-size="34" font-family="Segoe UI, sans-serif" font-weight="700">Distribusi Prediksi Model</text>
+  <line x1="70" y1="310" x2="790" y2="310" stroke="#122033" stroke-width="2"/>
+  <rect x="90" y="90" width="180" height="220" rx="18" fill="#c27c1a" /><text x="180.0" y="78" fill="#122033" font-size="20" text-anchor="middle">1115</text><text x="180.0" y="345" fill="#122033" font-size="22" text-anchor="middle">Netral</text><rect x="350" y="300" width="180" height="10" rx="18" fill="#156f5d" /><text x="440.0" y="288" fill="#122033" font-size="20" text-anchor="middle">55</text><text x="440.0" y="345" fill="#122033" font-size="22" text-anchor="middle">Positif</text><rect x="610" y="306" width="180" height="4" rx="18" fill="#8b1e3f" /><text x="700.0" y="294" fill="#122033" font-size="20" text-anchor="middle">22</text><text x="700.0" y="345" fill="#122033" font-size="22" text-anchor="middle">Negatif</text>
+</svg>
