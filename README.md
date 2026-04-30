@@ -3,8 +3,10 @@
 ![CI](https://img.shields.io/github/actions/workflow/status/adndaaryadi/tempo-sentiment-lab/ci.yml?branch=main&label=CI)
 ![Release](https://img.shields.io/github/v/release/adndaaryadi/tempo-sentiment-lab?display_name=tag&label=release)
 ![License](https://img.shields.io/github/license/adndaaryadi/tempo-sentiment-lab)
-![Python](https://img.shields.io/badge/Python-3.11-172235?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11%20|%203.12%20|%203.13-172235?logo=python&logoColor=white)
 ![Static Site](https://img.shields.io/badge/site-3%20halaman-8b1e3f)
+![Tests](https://img.shields.io/badge/tests-8%20passed-156f5d)
+![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-c27c1a)
 
 Repo ini adalah hasil ekstraksi dan perapihan bagian machine learning dari artefak skripsi Adinda Salsa tentang represifitas siber terhadap kebebasan pers. Fokus repo ini bukan mengunggah naskah skripsi, bukan juga pura-pura bilang eksperimen lama sudah lengkap, tapi membangun ulang bagian yang memang tersedia secara lokal menjadi pipeline yang bisa diuji, dibaca, dan diulang jalannya. Sumber yang tersedia saat repo ini dikerjakan adalah satu file ekspor komentar Instagram dan satu notebook `SA_IG_2.ipynb` yang masih campur aduk antara upload manual, eksplorasi data, simulasi sentimen acak, dan potongan kode klasifikasi. Dari situ, repo ini dirancang ulang menjadi proyek Python modular plus site dokumentasi visual tiga halaman.
 
@@ -199,9 +201,9 @@ Repo ini sudah disiapkan dengan dua workflow:
 Workflow `ci.yml` akan:
 
 1. checkout repository
-2. setup Python 3.11
+2. setup Python (matrix: 3.11, 3.12, 3.13)
 3. compile source untuk sanity check syntax
-4. menjalankan seluruh unit test
+4. menjalankan seluruh unit test dengan verbose output
 
 ### Release
 
@@ -276,6 +278,25 @@ Buat konteks skripsi juga ini relevan. Penelitian sosial yang memakai komputasi 
 |-- tests/
 `-- web/
 ```
+
+## Troubleshooting
+
+### Test gagal di Python < 3.11
+
+Repo ini membutuhkan Python 3.11+ karena menggunakan `slots=True` di dataclass dan beberapa fitur typing modern. Pastikan versi Python yang terinstall minimal 3.11.
+
+### Site tidak menampilkan data
+
+Pastikan `web/assets/report.js` sudah ada. Jika belum, jalankan pipeline dulu:
+
+```bash
+python scripts/build_report.py --input data/raw/sa_ig1.csv --output out
+python scripts/build_site.py
+```
+
+### Import error saat jalankan script
+
+Script di folder `scripts/` menggunakan `sys.path.insert` untuk menemukan modul di `src/`. Pastikan kamu menjalankan script dari root repo, bukan dari dalam folder `scripts/`.
 
 ## Kontributor
 
